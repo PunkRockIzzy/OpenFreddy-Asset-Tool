@@ -1,0 +1,627 @@
+{
+    "Art": {
+        "Camera View": {
+            "prefix": "[3] Frame 1/",
+
+            "1A Show Stage": {
+                "prefix": "Active 3/",
+                
+                "AllRegular.png": "Animation 17/_0.png",
+                "FreddyAndBonnie.png": "Animation 41/_0.png",
+                "FreddyAndChica.png": "Animation 27/_0.png",
+                "FreddyOnlyRegular.png": "Animation 42/_0.png",
+                "FreddyOnlyLooking.png": "Animation 54/_0.png",
+                "None.png": "Animation 60/_0.png"
+            },
+
+            "1B Dining Area": {
+                "prefix": "Active 3/",
+                
+                "Bonnie1.png": "Animation 28/_0.png",
+                "Bonnie2.png": "Animation 29/_0.png",
+                "Chica1.png": "Animation 40/_0.png",
+                "Chica2.png": "Animation 55/_0.png",
+                "Freddy.png": "Animation 61/_0.png",
+                "None.png": "Animation 13/_0.png"
+            },
+
+            "1C Pirate Cove": {
+                "prefix": "Active 3/",
+                
+                "State0.png": "Animation 26/_0.png",
+                "State1.png": "Animation 48/_0.png",
+                "State2.png": "Animation 49/_0.png",
+                "State3.png": "Animation 50/_0.png",
+                "State3_ITSME.png": "Animation 73/_0.png"
+            },
+
+            "2A West Hall": {
+                "prefix": "Active 3/",
+                
+                "Foxy Run": {
+                    "prefix": "Animation 51/",
+                    
+                    "0.png": "_0.png",
+                    "1.png": "_1.png",
+                    "2.png": "_2.png",
+                    "3.png": "_3.png",
+                    "4.png": "_4.png",
+                    "5.png": "_5.png",
+                    "6.png": "_6.png",
+                    "7.png": "_7.png",
+                    "8.png": "_8.png",
+                    "9.png": "_9.png",
+                    "10.png": "_10.png",
+                    "11.png": "_11.png",
+                    "12.png": "_12.png",
+                    "13.png": "_13.png",
+                    "14.png": "_14.png",
+                    "15.png": "_15.png",
+                    "16.png": "_16.png",
+                    "17.png": "_17.png",
+                    "18.png": "_18.png",
+                    "19.png": "_19.png",
+                    "20.png": "_20.png",
+                    "21.png": "_21.png",
+                    "22.png": "_22.png",
+                    "23.png": "_23.png",
+                    "24.png": "_24.png",
+                    "25.png": "_25.png",
+                    "26.png": "_26.png",
+                    "27.png": "_27.png",
+                    "28.png": "_28.png",
+                    "29.png": "_29.png",
+                    "30.png": "_30.png",
+                    "31.png": "_31.png",
+                    "32.png": "_32.png"
+                },
+
+                "Bonnie.png": "Animation 33/_0.png",
+                "LightOff.png": "Animation 14/_0.png",
+                "LightOn.png": "Animation 15/_0.png"
+            },
+
+            "2B West Hall Corner": {
+                "prefix": "Active 3/",
+
+                "Bonnie1.png": "Animation 30/_0.png",
+                "Bonnie2.png": "Animation 58/_0.png",
+                "Bonnie3.png": "Animation 59/_0.png",
+                "NoneRegular.png": "Animation 20/_0.png"
+            },
+
+            "3 Supply Closet": {
+                "prefix": "Active 3/",
+
+                "Bonnie.png": "Animation 31/_0.png",
+                "None.png": "Animation 24/_0.png"
+            },
+
+            "4A East Hall": {
+                "prefix": "Active 3/",
+
+                "Chica1.png": "Animation 39/_0.png",
+                "Chica2.png": "Animation 45/_0.png",
+                "Freddy.png": "Animation 63/_0.png",
+                "None.png": "Animation 25/_0.png"
+            },
+
+            "4B East Hall Corner": {
+                "prefix": "Active 3/",
+
+                "Chica1.png": "Animation 38/_0.png",
+                "Chica2.png": "Animation 56/_0.png",
+                "Chica3.png": "Animation 57/_0.png",
+                "Freddy.png": "Animation 64/_0.png",
+                "NoneRegular.png": "Animation 23/_0.png"
+            },
+
+            "5 Backstage": {
+                "prefix": "Active 3/",
+
+                "BonnieCreepy.png": "Animation 66/_0.png",
+                "BonnieRegular.png": "Animation 32/_0.png",
+                "NoneCreepy.png": "Animation 53/_0.png",
+                "NoneRegular.png": "Animation 22/_0.png"
+            },
+
+            "7 Restrooms": {
+                "prefix": "Active 3/",
+
+                "Chica1.png": "Animation 36/_0.png",
+                "Chica2.png": "Animation 37/_0.png",
+                "Freddy.png": "Animation 62/_0.png",
+                "None.png": "Animation 21/_0.png"
+            },
+
+            "Blip Flash": {
+                "prefix": "Active 5/",
+
+                "0.png": "_0.png",
+                "1.png": "_1.png",
+                "2.png": "_2.png",
+                "3.png": "_3.png",
+                "4.png": "_4.png",
+                "5.png": "_5.png",
+                "6.png": "_6.png",
+                "7.png": "_7.png",
+                "8.png": "_8.png"
+            },
+
+            "UI": {
+                "Room Labels": {
+                    "prefix": "location/",
+
+                    "Backstage.png": "Animation 13/_0.png",
+                    "DiningArea.png": "Animation 0/_0.png",
+                    "EastHall.png": "Animation 21/_0.png",
+                    "EastHallCorner.png": "Animation 16/_0.png",
+                    "Kitchen.png": "Animation 19/_0.png",
+                    "PirateCove.png": "Animation 14/_0.png",
+                    "Restrooms.png": "Animation 18/_0.png",
+                    "ShowStage.png": "Animation 12/_0.png",
+                    "SupplyCloset.png": "Animation 20/_0.png",
+                    "WestHall.png": "Animation 15/_0.png",
+                    "WestHallCorner.png": "Animation 17/_0.png"
+                },
+
+                "1ALabel.png": "1A showstage/_0.png",
+                "1BLabel.png": "Active 11/_0.png",
+                "1CLabel.png": "Active 20/_0.png",
+                "2ALabel.png": "Active 12/_0.png",
+                "2BLabel.png": "Active 13/_0.png",
+                "3Label.png": "Active 14/_0.png",
+                "4ALabel.png": "Active 15/_0.png",
+                "4BLabel.png": "Active 16/_0.png",
+                "5Label.png": "Active 17/_0.png",
+                "6Label.png": "Active 18/_0.png",
+                "7Label.png": "7 restrooms/_0.png",
+                "AudioOnly.png": "audio only/_0.png",
+                "Frame.png": "frame/_0.png",
+                "Map1.png": "Active 9/Animation 0/_0.png",
+                "Map2.png": "Active 9/Animation 0/_1.png",
+                "MapButtonActive.png": "1A show stage/Animation 12/_0.png",
+                "MapButtonInactive.png": "1A show stage/Animation 0/_0.png",
+                "RecLight.png": "Active 2/_0.png"
+            }
+        },
+
+        "Custom Night": {
+            "prefix": "[12] customize/[UNSORTED]/",
+            
+            "Digits": {
+                "0.png": "freddy AI_556.png",
+                "1.png": "bonie AI_557.png",
+                "2.png": "foxy AI_558.png",
+                "3.png": "chica AI_559.png",
+                "4.png": "freddy AI_560.png",
+                "5.png": "freddy AI_561.png",
+                "6.png": "freddy AI_562.png",
+                "7.png": "chica AI_563.png",
+                "8.png": "freddy AI_564.png",
+                "9.png": "foxy AI_565.png"
+            },
+
+            "AILevelText.png": "Backdrop 5.png",
+            "Bonnie.png": "Backdrop 2.png",
+            "BonnieText.png": "Active 6_0-0_0.png",
+            "Chica.png": "Backdrop 3.png",
+            "ChicaText.png": "Active 5_0-0_0.png",
+            "Foxy.png": "Backdrop 4.png",
+            "FoxyText.png": "Active 4_0-0_0.png",
+            "Freddy.png": "Backdrop.png",
+            "FreddyText.png": "Active 3_0-0_0.png",
+            "Decrease.png": "freddy left_0-0_0.png",
+            "Increase.png": "freddy right_0-0_0.png",
+            "Header.png": "Active_0-0_0.png",
+            "DifficultyFooter.png": "Backdrop 6.png",
+            "ReadyButton.png": "Active 2_0-0_0.png"
+        },
+
+        "Game": {
+            "prefix": "[3] Frame 1/",
+            
+            "Monitor Flip": {
+                "prefix": "flip down 2/",
+                
+                "0.png": "_10.png",
+                "1.png": "_9.png",
+                "2.png": "_8.png",
+                "3.png": "_7.png",
+                "4.png": "_6.png",
+                "5.png": "_5.png",
+                "6.png": "_4.png",
+                "7.png": "_3.png",
+                "8.png": "_2.png",
+                "9.png": "_1.png",
+                "10.png": "_0.png"
+            },
+
+            "UI": {
+                "Hour Digits": {
+                    "prefix": "time of day/",
+
+                    "0.png": "249.png",
+                    "1.png": "252.png",
+                    "2.png": "253.png",
+                    "3.png": "254.png",
+                    "4.png": "255.png",
+                    "5.png": "256.png",
+                    "6.png": "257.png",
+                    "7.png": "258.png",
+                    "8.png": "259.png",
+                    "9.png": "260.png"
+                },
+
+                "Night Number Digits": {
+                    "prefix": "night number/",
+
+                    "0.png": "187.png",
+                    "1.png": "191.png",
+                    "2.png": "192.png",
+                    "3.png": "193.png",
+                    "4.png": "194.png",
+                    "5.png": "195.png",
+                    "6.png": "196.png",
+                    "7.png": "197.png",
+                    "8.png": "198.png",
+                    "9.png": "199.png"
+                },
+
+                "Power Left Digits": {
+                    "prefix": "power left 2/",
+
+                    "0.png": "52.png",
+                    "1.png": "81.png",
+                    "2.png": "82.png",
+                    "3.png": "84.png",
+                    "4.png": "85.png",
+                    "5.png": "86.png",
+                    "6.png": "87.png",
+                    "7.png": "123.png",
+                    "8.png": "128.png",
+                    "9.png": "146.png"
+                },
+
+                "Usage Meter": {
+                    "prefix": "usage meter/",
+
+                    "1.png": "212.png",
+                    "2.png": "213.png",
+                    "3.png": "214.png",
+                    "4.png": "456.png",
+                    "5.png": "455.png"
+                },
+                
+                "AM.png": "am/_0.png",
+                "CameraFlipper.png": "flip panel/_0.png",
+                "NightText.png": "night word/_0.png",
+                "PowerLeftPercent.png": "Active 23/_0.png",
+                "PowerLeftText.png": "Active 19/_0.png",
+                "ShutUpScott.png": "mute call/_0.png",
+                "UsageText.png": "Active 10/_0.png"
+            }
+        },
+
+        "Game Over": {
+            "prefix": "[8] gameover/[UNSORTED]/",
+
+            "Backdrop.png": "Backdrop.png",
+            "Text.png": "Backdrop 2.png"
+        },
+
+        "New Game Intro": {
+            "prefix": "[10] ad/[UNSORTED]/",
+
+            "Ad.png": "Backdrop.png"
+        },
+
+        "Night Intro": {
+            "prefix": "[2] what day/",
+
+            "Blip Flash": {
+                "prefix": "blip flash/",
+
+                "0.png": "_0.png",
+                "1.png": "_1.png",
+                "2.png": "_2.png",
+                "3.png": "_3.png",
+                "4.png": "_4.png",
+                "5.png": "_5.png",
+                "6.png": "_6.png",
+                "7.png": "_7.png",
+                "8.png": "_8.png",
+                "9.png": "_9.png",
+                "10.png": "_10.png"
+            },
+
+            "Nights": {
+                "prefix": "Active/",
+                
+                "1.png": "Animation 0/_0.png",
+                "2.png": "Animation 12/_0.png",
+                "3.png": "Animation 13/_0.png",
+                "4.png": "Animation 14/_0.png",
+                "5.png": "Animation 15/_0.png",
+                "6.png": "Animation 16/_0.png",
+                "7.png": "Animation 17/_0.png"
+            }
+        },
+
+        "Night Outro": {
+            "prefix": "[6] next day/",
+
+            "AM.png": "Active/_0.png",
+            "Cover.png": "Active 4/_0.png",
+            "Five.png": "5/_0.png",
+            "Six.png": "Active 2/_0.png"
+        },
+
+        "Office": {
+            "prefix": "[3] Frame 1/",
+
+            "Door": {
+                "Left": {
+                    "prefix": "left door/Animation 12/",
+
+                    "0.png": "_0.png",
+                    "1.png": "_1.png",
+                    "2.png": "_2.png",
+                    "3.png": "_3.png",
+                    "4.png": "_4.png",
+                    "5.png": "_5.png",
+                    "6.png": "_6.png",
+                    "7.png": "_7.png",
+                    "8.png": "_8.png",
+                    "9.png": "_9.png",
+                    "10.png": "_10.png",
+                    "11.png": "_11.png",
+                    "12.png": "_12.png",
+                    "13.png": "_13.png",
+                    "14.png": "_14.png",
+                    "15.png": "_15.png"
+                },
+
+                "Right": {
+                    "prefix": "right door/Animation 12/",
+
+                    "0.png": "_0.png",
+                    "1.png": "_1.png",
+                    "2.png": "_2.png",
+                    "3.png": "_3.png",
+                    "4.png": "_4.png",
+                    "5.png": "_5.png",
+                    "6.png": "_6.png",
+                    "7.png": "_7.png",
+                    "8.png": "_8.png",
+                    "9.png": "_9.png",
+                    "10.png": "_10.png",
+                    "11.png": "_11.png",
+                    "12.png": "_12.png",
+                    "13.png": "_13.png",
+                    "14.png": "_14.png",
+                    "15.png": "_15.png"
+                }
+            },
+
+            "Jumpscares": {
+                "Bonnie": {
+                    "prefix": "Active 3/Animation 35/",
+                    
+                    "0.png": "_0.png",
+                    "1.png": "_1.png",
+                    "2.png": "_2.png",
+                    "3.png": "_3.png",
+                    "4.png": "_4.png",
+                    "5.png": "_5.png",
+                    "6.png": "_6.png",
+                    "7.png": "_7.png",
+                    "8.png": "_8.png",
+                    "9.png": "_9.png",
+                    "10.png": "_10.png"
+                },
+
+                "Chica": {
+                    "prefix": "Active 3/Animation 44/",
+
+                    "0.png": "_0.png",
+                    "1.png": "_1.png",
+                    "2.png": "_2.png",
+                    "3.png": "_3.png",
+                    "4.png": "_4.png",
+                    "5.png": "_5.png",
+                    "6.png": "_6.png",
+                    "7.png": "_7.png",
+                    "8.png": "_8.png",
+                    "9.png": "_9.png",
+                    "10.png": "_10.png",
+                    "11.png": "_11.png",
+                    "12.png": "_12.png",
+                    "13.png": "_13.png",
+                    "14.png": "_14.png",
+                    "15.png": "_15.png"
+                },
+
+                "Foxy": {
+                    "prefix": "Active 3/Animation 52/",
+
+                    "0.png": "_0.png",
+                    "1.png": "_1.png",
+                    "2.png": "_2.png",
+                    "3.png": "_3.png",
+                    "4.png": "_4.png",
+                    "5.png": "_5.png",
+                    "6.png": "_6.png",
+                    "7.png": "_7.png",
+                    "8.png": "_8.png",
+                    "9.png": "_9.png",
+                    "10.png": "_10.png",
+                    "11.png": "_11.png",
+                    "12.png": "_12.png",
+                    "13.png": "_13.png",
+                    "14.png": "_14.png",
+                    "15.png": "_15.png",
+                    "16.png": "_16.png",
+                    "17.png": "_17.png",
+                    "18.png": "_18.png",
+                    "19.png": "_19.png",
+                    "20.png": "_20.png",
+                    "21.png": "_21.png",
+                    "22.png": "_22.png",
+                    "23.png": "_23.png",
+                    "24.png": "_24.png"
+                },
+
+                "Freddy": {
+                    "prefix": "Active 3/Animation 65/",
+
+                    "0.png": "_0.png",
+                    "1.png": "_1.png",
+                    "2.png": "_2.png",
+                    "3.png": "_3.png",
+                    "4.png": "_4.png",
+                    "5.png": "_5.png",
+                    "6.png": "_6.png",
+                    "7.png": "_7.png",
+                    "8.png": "_8.png",
+                    "9.png": "_9.png",
+                    "10.png": "_10.png",
+                    "11.png": "_11.png",
+                    "12.png": "_12.png",
+                    "13.png": "_13.png",
+                    "14.png": "_14.png",
+                    "15.png": "_15.png",
+                    "16.png": "_16.png",
+                    "17.png": "_17.png",
+                    "18.png": "_18.png",
+                    "19.png": "_19.png",
+                    "20.png": "_20.png",
+                    "21.png": "_21.png",
+                    "22.png": "_22.png",
+                    "23.png": "_23.png",
+                    "24.png": "_24.png",
+                    "25.png": "_25.png",
+                    "26.png": "_26.png",
+                    "27.png": "_27.png",
+                    "28.png": "_28.png",
+                    "29.png": "_29.png",
+                    "30.png": "_30.png"
+                },
+
+                "Power Out Freddy": {
+                    "prefix": "../[5] freddy/Active/",
+
+                    "0.png": "_0.png",
+                    "1.png": "_1.png",
+                    "2.png": "_2.png",
+                    "3.png": "_3.png",
+                    "4.png": "_4.png",
+                    "5.png": "_5.png",
+                    "6.png": "_6.png",
+                    "7.png": "_7.png",
+                    "8.png": "_8.png",
+                    "9.png": "_9.png",
+                    "10.png": "_10.png",
+                    "11.png": "_11.png",
+                    "12.png": "_12.png",
+                    "13.png": "_13.png",
+                    "14.png": "_14.png",
+                    "15.png": "_15.png",
+                    "16.png": "_16.png",
+                    "17.png": "_17.png",
+                    "18.png": "_18.png",
+                    "19.png": "_19.png",
+                    "20.png": "_20.png"
+                }
+            },
+
+            "Room": {
+                "prefix": "Active 3/",
+
+                "Base.png": "Animation 0/_0.png",
+                "LeftLightBonnie.png": "Animation 34/_0.png",
+                "LeftLightOn.png": "Animation 18/_0.png",
+                "PowerOut.png": "Animation 46/_0.png",
+                "PowerOutFreddy.png": "Animation 47/_0.png",
+                "RightLightChica.png": "Animation 43/_0.png",
+                "RightLightOn.png": "Animation 19/_0.png"
+            },
+
+            "Fan": {
+                "prefix": "Active 6/",
+                
+                "0.png": "_0.png",
+                "1.png": "_1.png",
+                "2.png": "_2.png"
+            },
+
+            "Buttons": {
+                "Left": {
+                    "prefix": "Active 7/",
+
+                    "None.png": "Animation 0/_0.png",
+                    "Door.png": "Animation 12/_0.png",
+                    "Light.png": "Animation 13/_0.png",
+                    "Both.png": "Animation 14/_0.png"
+                },
+
+                "Right": {
+                    "prefix": "panel 2/",
+
+                    "None.png": "Animation 0/_0.png",
+                    "Door.png": "Animation 12/_0.png",
+                    "Light.png": "Animation 13/_0.png",
+                    "Both.png": "Animation 14/_0.png"
+                }
+            }
+        },
+
+        "Static": {
+            "prefix": "[5] freddy/static/",
+
+            "0.png": "_0.png",
+            "1.png": "_1.png",
+            "2.png": "_2.png",
+            "3.png": "_3.png",
+            "4.png": "_4.png",
+            "5.png": "_5.png",
+            "6.png": "_6.png",
+            "7.png": "_7.png"
+        },
+        
+        "Title": {
+            "prefix": "[1] title/",
+            
+            "Blip Flash": {
+                "prefix": "blip flash 2/",
+                "0.png": "_0.png",
+                "1.png": "_1.png",
+                "2.png": "_2.png",
+                "3.png": "_3.png",
+                "4.png": "_4.png",
+                "5.png": "_5.png",
+                "6.png": "_6.png",
+                "7.png": "_7.png"
+            },
+
+            "6thNight.png": "6th night/_0.png",
+            "Continue.png": "continue word/_0.png",
+            "Copyright.png": "Active 6/_0.png",
+            "Cursor.png": "Active 4/_0.png",
+            "CustomNight.png": "custom night/_0.png",
+            "Freddy1.png": "Active 2/Animation 0/_0.png",
+            "Freddy2.png": "Active 2/Animation 12/_0.png",
+            "Freddy3.png": "Active 2/Animation 13/_0.png",
+            "Freddy4.png": "Active 2/Animation 14/_0.png",
+            "NewGame.png": "new game/_0.png",
+            "NightNumber1.png": "night number 2/191.png",
+            "NightNumber2.png": "night number 2/192.png",
+            "NightNumber3.png": "night number 2/193.png",
+            "NightNumber4.png": "night number 2/194.png",
+            "NightNumber5.png": "night number 2/195.png",
+            "NightText.png": "night word/_0.png",
+            "TitleText.png": "Active/_0.png",
+            "VersionNumber.png": "Active 7/_0.png"
+        }
+    }
+}
