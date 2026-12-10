@@ -1,8 +1,10 @@
+#include <exception>
 #include <filesystem>
 #include <expected>
 #include <format>
 #include <fstream>
 #include <iostream>
+#include <optional>
 #include <print>
 #include <stdexcept>
 #include <string>
@@ -18,15 +20,26 @@ static constexpr std::string_view MANIFEST_PATH = "./manifest.json";
 std::expected<json, std::string> read_json_file(const fs::path &path);
 
 fs::path get_image_dump_dir_from_user();
+
 fs::path get_sound_dump_dir_from_user();
 
-void process_manifest(
+std::optional<std::string> verify_image_dump_dir(
+    const json &manifest,
+    const fs::path &imageDumpDir
+);
+
+std::optional<std::string> verify_sound_dump_dir(
+    const json &manifest,
+    const fs::path &soundDumpDir
+);
+
+std::optional<std::string> process_manifest_image(
     const json &manifest,
     const fs::path &imageDumpDir,
     const fs::path &outputDir
 );
 
-void process_directory(
+std::optional<std::string> process_directory_image(
     const json &directory,
     const fs::path &sourcePath,
     const fs::path &destPath,
@@ -59,11 +72,42 @@ int main(int argc, char **argv) {
 
         json manifestData{ std::move(*readResult) };
 
-        fs::path imageDumpDir{ get_image_dump_dir_from_user() };
-        fs::path soundDumpDir{ get_sound_dump_dir_from_user() };
+        fs::path imageDumpDir;
+        fs::path soundDumpDir;
 
-        process_manifest(manifestData.at(0), imageDumpDir, "./output");
-        copy_sounds(soundDumpDir, "./output/Sound");
+        imageDumpDir = get_image_dump_dir_from_user();
+
+        auto imageResult = verify_image_dump_dir(
+            manifestData.at(0),
+            imageDumpDir
+        );
+
+        if (imageResult) {
+            throw std::runtime_error(imageResult.value());
+        }
+        
+        soundDumpDir = get_sound_dump_dir_from_user();
+        
+        auto soundResult = verify_sound_dump_dir(
+            manifestData.at(0),
+            soundDumpDir
+        );
+
+        if (soundResult) {
+            throw std::runtime_error(soundResult.value());
+        }
+
+        auto imageProcResult = process_manifest_image(
+            manifestData.at(0),
+            imageDumpDir,
+            fs::absolute("./output")
+        );
+
+        if (imageProcResult) {
+            throw std::runtime_error(imageProcResult.value());
+        }
+        
+        copy_sounds(soundDumpDir, fs::absolute("./output"));
     }
     catch (const std::runtime_error &e) {
         std::println("Unhandled exception during execution:\n{}", e.what());
@@ -183,32 +227,35 @@ fs::path get_sound_dump_dir_from_user() {
     }
 }
 
-void process_manifest(
+std::optional<std::string> process_manifest_image(
     const json &manifest,
     const fs::path &imageDumpDir,
     const fs::path &outputDir
 ) {
-    for (const auto &[key, value] : manifest.items()) {
-        if (!value.is_object()) {
-            throw std::runtime_error("Expected JSON root to be object");
-        }
-
-        fs::path sourceDir;
-
-        if (key == "Art") {
-            sourceDir = imageDumpDir;
-        }
-        else {
-            throw std::runtime_error(
-                std::format("Unknown manifest category \"{}\"", key)
-            );
-        }
-
-        process_directory(value, sourceDir, outputDir / key);
+    if (!manifest.is_object()) {
+        return "Expected JSON root to be an object";
     }
+
+    if (!manifest.contains("Art")) {
+        return "Manifest is corrupted (missing \"Art\")";
+    }
+
+    fs::path dir = outputDir / "Art";
+
+    auto result = process_directory_image(
+        manifest.at("Art"),
+        imageDumpDir,
+        dir
+    );
+
+    if (result) {
+        return result;
+    }
+
+    return std::nullopt;
 }
 
-void process_directory(
+std::optional<std::string> process_directory_image(
     const json &directory,
     const fs::path &sourcePath,
     const fs::path &destPath,
@@ -230,7 +277,7 @@ void process_directory(
         fs::path destination = destPath / key;
 
         if (value.is_object()) {    // This value is a subdirectory.
-            process_directory(
+            process_directory_image(
                 value,
                 sourcePath,
                 destination,
@@ -240,22 +287,39 @@ void process_directory(
         else if (value.is_string()) {
             fs::path source = sourcePath / prefix / value.get<std::string>();
 
-            fs::copy_file(
+            bool result = fs::copy_file(
                 source,
                 destination,
                 fs::copy_options::overwrite_existing
             );
+
+            if (!result) {
+                std::println(
+                    "Failed to copy file.\nSource: {}\nDestination: {}",
+                    source.string(),
+                    destination.string()
+                );
+            }
+            else {
+                std::println(
+                    "Copied file.\nSource: {}\nDestination: {}",
+                    source.string(),
+                    destination.string()
+                );
+            }
         }
         else {
-            throw std::runtime_error(
-                std::format("Unexpected JSON value at \"{}\"", key)
-            );
+            return std::format("Unexpected JSON value at \"{}\"", key);
         }
     }
+
+    return std::nullopt;
 }
 
 void copy_sounds(const fs::path &soundDumpDir, const fs::path &outputDir) {
-    fs::create_directories(outputDir);
+    fs::path dir = outputDir / "Sound";
+    
+    fs::create_directories(dir);
 
     for (const auto &entry : fs::directory_iterator{ soundDumpDir }) {
         const fs::path &sourcePath = entry.path();
@@ -264,12 +328,146 @@ void copy_sounds(const fs::path &soundDumpDir, const fs::path &outputDir) {
             continue;
         }
 
-        fs::path destination = outputDir / sourcePath.filename();
+        fs::path destination = dir / sourcePath.filename();
 
-        fs::copy_file(
+        bool result = fs::copy_file(
             sourcePath,
             destination,
             fs::copy_options::overwrite_existing
         );
+
+        if (!result) {
+            std::println(
+                "Failed to copy file.\nSource: {}\nDestination: {}",
+                sourcePath.string(),
+                destination.string()
+            );
+        }
+        else {
+            std::println(
+                "Copied file.\nSource: {}\nDestination: {}",
+                sourcePath.string(),
+                destination.string()
+            );
+        }
     }
+}
+
+std::optional<std::string> verify_manifest_art_path(
+    const json &directory,
+    const fs::path &sourcePath,
+    const std::string &prefix
+) {
+    std::string currentPrefix = prefix;
+
+    if (directory.contains("prefix")) {
+        currentPrefix += directory.at("prefix").get<std::string>();
+    }
+
+    for (const auto &[key, value] : directory.items()) {
+        if (key == "prefix") {
+            continue;
+        }
+
+        if (value.is_object()) {
+            auto result = verify_manifest_art_path(
+                value,
+                sourcePath,
+                currentPrefix
+            );
+
+            if (result) {
+                return result;
+            }
+        }
+        else if (value.is_string()) {
+            fs::path source = sourcePath / currentPrefix / value.get<std::string>();
+
+            if (!fs::is_regular_file(source)) {
+                return std::format(
+                    "Missing required asset: {}", source.string()
+                );
+            }
+        }
+        else {
+            return std::format("Unexpected JSON value at \"{}\"", key);
+        }
+    }
+
+    return std::nullopt;
+}
+
+std::optional<std::string> verify_image_dump_dir(
+    const json &manifest,
+    const fs::path &imageDumpDir
+) {
+    if (!manifest.is_object()) {
+        return "Expected JSON root to be object";
+    }
+
+    if (!manifest.contains("Art")) {
+        return "Manifest is corrupted (missing \"Art\")";
+    }
+    
+    auto result = verify_manifest_art_path(
+        manifest.at("Art"),
+        imageDumpDir,
+        ""
+    );
+
+    if (result) {
+        return result;
+    }
+
+    return std::nullopt;
+}
+
+std::optional<std::string> verify_manifest_sound_path(
+    const json &soundRoot,
+    const fs::path &soundDumpDir
+) {
+    if (!soundRoot.is_array()) {
+        return "Expected \"Sound\" to be array";
+    }
+
+    for (const auto &[index, value] : soundRoot.items()) {
+        if (!value.is_string()) {
+            return std::format(
+                "Unexpected JSON value: {}",
+                value.get<std::string>()
+            );
+        }
+
+        fs::path source = soundDumpDir / value;
+
+        if (!fs::is_regular_file(source)) {
+            return std::format("Missing required asset: {}", source.string());
+        }
+    }
+    
+    return std::nullopt;
+}
+
+std::optional<std::string> verify_sound_dump_dir(
+    const json &manifest,
+    const fs::path &soundDumpDir
+) {
+    if (!manifest.is_object()) {
+        return "Expected JSON root to be object";
+    }
+
+    if (!manifest.contains("Sound")) {
+        return "Manifest is corrupted (missing \"Sound\")";
+    }
+
+    auto result = verify_manifest_sound_path(
+        manifest.at("Sound"),
+        soundDumpDir
+    );
+
+    if (result) {
+        return result;
+    }
+
+    return std::nullopt;
 }
