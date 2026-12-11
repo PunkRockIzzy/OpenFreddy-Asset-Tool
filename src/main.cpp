@@ -1,4 +1,4 @@
-#include <exception>
+#include <chrono>
 #include <filesystem>
 #include <expected>
 #include <format>
@@ -12,10 +12,19 @@
 #include <nlohmann/json.hpp>
 
 namespace fs = std::filesystem;
+namespace chrono = std::chrono;
 
+using Clock = chrono::steady_clock;
+using TimePoint = chrono::steady_clock::time_point;
 using nlohmann::json;
 
 static constexpr std::string_view MANIFEST_PATH = "./manifest.json";
+
+std::size_t artAssetVerifyCount = 0;
+std::size_t soundAssetVerifyCount = 0;
+
+std::size_t artAssetCopiedCount = 0;
+std::size_t soundAssetCopiedCount = 0;
 
 std::expected<json, std::string> read_json_file(const fs::path &path);
 
@@ -97,6 +106,8 @@ int main(int argc, char **argv) {
             throw std::runtime_error(soundResult.value());
         }
 
+        TimePoint timeStart = Clock::now();
+
         auto imageProcResult = process_manifest_image(
             manifestData.at(0),
             imageDumpDir,
@@ -108,6 +119,20 @@ int main(int argc, char **argv) {
         }
         
         copy_sounds(soundDumpDir, fs::absolute("./output"));
+
+        TimePoint timeEnd = Clock::now();
+
+        chrono::milliseconds timeLength =
+        duration_cast<chrono::milliseconds>(timeEnd - timeStart);
+
+        chrono::hh_mm_ss timeFormat{ timeLength };
+
+        std::println(
+            "Copied {} of {} art assets and {} of {} sound assets in {}.{}s.",
+            artAssetCopiedCount, artAssetVerifyCount,
+            soundAssetCopiedCount, soundAssetVerifyCount,
+            timeFormat.seconds().count(), timeFormat.subseconds().count()
+        );
     }
     catch (const std::runtime_error &e) {
         std::println("Unhandled exception during execution:\n{}", e.what());
@@ -306,6 +331,8 @@ std::optional<std::string> process_directory_image(
                     source.string(),
                     destination.string()
                 );
+
+                ++artAssetCopiedCount;
             }
         }
         else {
@@ -349,6 +376,8 @@ void copy_sounds(const fs::path &soundDumpDir, const fs::path &outputDir) {
                 sourcePath.string(),
                 destination.string()
             );
+
+            ++soundAssetCopiedCount;
         }
     }
 }
@@ -388,6 +417,8 @@ std::optional<std::string> verify_manifest_art_path(
                     "Missing required asset: {}", source.string()
                 );
             }
+
+            ++artAssetVerifyCount;
         }
         else {
             return std::format("Unexpected JSON value at \"{}\"", key);
