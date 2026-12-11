@@ -12,7 +12,8 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(nlohmann_json)
 
-add_executable(OpenFreddyAssetTool src/main.cpp)
+add_executable(OpenFreddyAssetTool src/main.cpp
+    src/version.hpp)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS true)
 

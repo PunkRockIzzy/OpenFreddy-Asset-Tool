@@ -1,3 +1,5 @@
+#include "version.hpp"
+
 #include <chrono>
 #include <filesystem>
 #include <expected>
@@ -65,6 +67,8 @@ int main(int argc, char **argv) {
     (void)argv;
 
     try {
+        std::println("OpenFreddy Asset Tool v{}.{}\n\n", ver::MAJOR, ver::MINOR);
+        
         fs::path manifestPath{ MANIFEST_PATH };
 
         auto readResult = read_json_file(manifestPath);
@@ -144,6 +148,8 @@ int main(int argc, char **argv) {
 
 std::expected<json, std::string> read_json_file(const fs::path &path) {
     using err_t = std::unexpected<std::string>;
+
+    std::println("Reading manifest.json...");
     
     if (!fs::is_regular_file(path)) {
         return err_t{
@@ -474,6 +480,8 @@ std::optional<std::string> verify_manifest_sound_path(
         if (!fs::is_regular_file(source)) {
             return std::format("Missing required asset: {}", source.string());
         }
+
+        ++soundAssetVerifyCount;
     }
     
     return std::nullopt;
