@@ -221,6 +221,15 @@
         "Game": {
             "prefix": "[3] Frame 1/",
             
+            "Hallucination": {
+                "prefix": "Active 21/",
+
+                "0.png": "_0.png",
+                "1.png": "_1.png",
+                "2.png": "_2.png",
+                "3.png": "_3.png"
+            },
+            
             "Monitor Flip": {
                 "prefix": "flip down 2/",
                 
@@ -587,6 +596,18 @@
             "5.png": "_5.png",
             "6.png": "_6.png",
             "7.png": "_7.png"
+        },
+
+        "The End": {
+            "Backdrop.png": "[9] the end/Backdrop/Backdrop.png"
+        },
+
+        "The End 2": {
+            "Backdrop.png": "[11] the end 2/Backdrop/Backdrop.png"
+        },
+
+        "The End 3": {
+            "Backdrop.png": "[13] the end 3/Backdrop/Backdrop.png"
         },
         
         "Title": {
