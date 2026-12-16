@@ -87,7 +87,9 @@
                 "Bonnie1.png": "Animation 30/_0.png",
                 "Bonnie2.png": "Animation 58/_0.png",
                 "Bonnie3.png": "Animation 59/_0.png",
-                "NoneRegular.png": "Animation 20/_0.png"
+                "NoneRegular.png": "Animation 20/_0.png",
+                "NoneCreepy.png": "Animation 75/_0.png",
+                "NoneGoldenFreddy.png": "Animation 74/_0.png"
             },
 
             "3 Supply Closet": {
@@ -103,7 +105,9 @@
                 "Chica1.png": "Animation 39/_0.png",
                 "Chica2.png": "Animation 45/_0.png",
                 "Freddy.png": "Animation 63/_0.png",
-                "None.png": "Animation 25/_0.png"
+                "None.png": "Animation 25/_0.png",
+                "NoneCreepy1.png": "Animation 67/_0.png",
+                "NoneCreepy2.png": "Animation 68/_0.png"
             },
 
             "4B East Hall Corner": {
@@ -113,7 +117,11 @@
                 "Chica2.png": "Animation 56/_0.png",
                 "Chica3.png": "Animation 57/_0.png",
                 "Freddy.png": "Animation 64/_0.png",
-                "NoneRegular.png": "Animation 23/_0.png"
+                "NoneRegular.png": "Animation 23/_0.png",
+                "NoneNews1.png": "Animation 69/_0.png",
+                "NoneNews2.png": "Animation 70/_0.png",
+                "NoneNews3.png": "Animation 71/_0.png",
+                "NoneNews4.png": "Animation 72/_0.png"
             },
 
             "5 Backstage": {
@@ -317,6 +325,10 @@
 
             "Backdrop.png": "Backdrop.png",
             "Text.png": "Backdrop 2.png"
+        },
+
+        "Golden Freddy Jumpscare": {
+            "Jumpscare.png": "[15] creepy end/Backdrop/Backdrop.png"
         },
 
         "New Game Intro": {
@@ -582,7 +594,9 @@
                     "Light.png": "Animation 13/_0.png",
                     "Both.png": "Animation 14/_0.png"
                 }
-            }
+            },
+
+            "GoldenFreddy.png": "yellow bear/_0.png"
         },
 
         "Static": {
